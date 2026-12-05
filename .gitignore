@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+tools/downloads/
+tools/clamav/
+tools/gitleaks/
+tools/trivy/
+tools/yara-x/
+data/

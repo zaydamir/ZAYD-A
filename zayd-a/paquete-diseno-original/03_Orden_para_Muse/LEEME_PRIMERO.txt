@@ -1,0 +1,16 @@
+Zayd-A — PAQUETE DE DISEÑO PARA MUSE
+
+Empieza por README.md.
+La orden de trabajo está en:
+03_Orden_para_Muse/ORDEN_MAESTRA_MUSE.txt
+
+La identidad está en:
+01_Identidad_Visual/Guia_de_marca.md
+
+Las pantallas están especificadas en:
+02_Diseno_de_Pantallas/Especificacion_de_interfaz.md
+
+La referencia visual está en:
+04_Referencias/Zayd-A_dashboard_concepto.png
+
+Alcance autorizado: diseño y prototipo visual con simulación ficticia local. No implementar fuerza bruta operativa ni atacar sistemas reales. No desplegar ni publicar. Al terminar, entregar informe y esperar autorización.

@@ -1,0 +1,85 @@
+ORDEN MAESTRA PARA MUSE — PROYECTO ZAYD-A
+Fecha: 4 de diciembre de 2026
+Prioridad: Alta
+Modalidad: Diseño UI/UX y prototipo visual
+Estado: Autorizado únicamente para diseño; no implementar funciones operativas.
+
+1. OBJETIVO
+Crear el diseño integral de Zayd-A, una aplicación académica de laboratorio de ciberseguridad inspirada visualmente en herramientas profesionales de auditoría. La interfaz debe verse pulida, coherente y lista para una presentación universitaria.
+
+2. IDENTIDAD OBLIGATORIA
+- Nombre exacto: Zayd-A.
+- Símbolo: mariposa tecnológica simétrica, angular y luminosa, con alas formadas por circuitos.
+- Paleta: negro profundo, azul eléctrico, cian y azul hielo.
+- Estética: futurista, hacker profesional, paneles oscuros, líneas HUD y resplandores azules controlados.
+- Lema: “Explora. Prueba. Protege.”
+- Mantener el concepto de referencia incluido en `04_Referencias/Zayd-A_dashboard_concepto.png`.
+- No volver al rojo como color principal ni usar el logo de hidra.
+
+3. ENTREGABLES
+A. Sistema de identidad:
+- Logo principal, versión horizontal, icono de aplicación y versión monocromática.
+- Paleta con códigos HEX, tipografía, iconografía y reglas de uso.
+
+B. Diseño de producto:
+- Dashboard de inicio.
+- Escenarios de laboratorio.
+- Configuración de simulación.
+- Ejecución y progreso.
+- Resultados e informe.
+- Terminal de eventos simulados.
+- Historial.
+- Acerca de / seguridad.
+- Estados vacíos, carga, error, éxito y confirmaciones.
+
+C. Adaptaciones:
+- Escritorio como vista principal.
+- Tablet y móvil con navegación adaptada.
+- Componentes reutilizables y guía de espaciado.
+
+D. Prototipo:
+- Navegación entre todas las pantallas.
+- El botón principal debe decir “ATACAR”, pero su acción será iniciar una simulación local ficticia.
+- Controles de pausa, reanudación y detención.
+- Datos de ejemplo claramente marcados como simulados.
+- Preparar una presentación visual del flujo completo.
+
+4. LÍMITES DE ALCANCE
+Este encargo es de diseño y prototipo visual. No crear ni conectar:
+- motores de fuerza bruta o automatización de intentos de inicio de sesión;
+- ataques contra IP, dominios, redes, cuentas o servicios reales;
+- diccionarios operativos de contraseñas o extracción de credenciales;
+- captura, almacenamiento o exposición de contraseñas reales;
+- infraestructura, APIs o servicios para ejecutar ataques.
+
+Toda interacción debe limitarse a escenarios locales simulados, datos sintéticos y resultados educativos defensivos. Si una pantalla necesita una IP, usuario o contraseña para ilustrar el concepto, usar valores ficticios no funcionales y rotularlos como ejemplo.
+
+5. EXPERIENCIA Y CALIDAD
+- No entregar solo una pantalla: diseñar el sistema completo.
+- Mantener consistencia de marca y componentes.
+- Evitar texto ilegible, controles decorativos sin función o paneles saturados.
+- Priorizar jerarquía visual, contraste y accesibilidad.
+- Mostrar claramente el estado “Laboratorio simulado”.
+- Añadir mensajes de ayuda breves para explicar cada escenario.
+- No inventar métricas reales: todos los contadores de demostración deben identificarse como ficticios.
+
+6. ORGANIZACIÓN DEL TRABAJO
+- Trabajar dentro de una carpeta/proyecto aislado llamado `Zayd-A`.
+- No modificar otros proyectos ni reutilizar credenciales, claves o datos de otros sistemas.
+- No desplegar, publicar, contratar servicios ni conectar cuentas.
+- No ejecutar pruebas contra infraestructura externa.
+- Al terminar, entregar un informe con pantallas realizadas, componentes, flujo navegable, pendientes y capturas.
+- Detenerse al completar el paquete de diseño y esperar autorización expresa antes de cualquier fase posterior.
+
+7. CRITERIO DE ACEPTACIÓN
+El trabajo se considera entregado cuando:
+- la identidad de mariposa tecnológica está aplicada coherentemente;
+- la paleta azul flameante coincide con la referencia;
+- las ocho áreas principales están diseñadas;
+- el prototipo navega y simula el flujo de demostración;
+- “ATACAR” activa únicamente una simulación ficticia;
+- escritorio y móvil están contemplados;
+- se entrega una carpeta ordenada con fuentes editables, recursos visuales y un informe final.
+
+INSTRUCCIÓN FINAL
+Primero revisar todos los archivos de este paquete. Usarlos como especificación principal. No cambiar el nombre, el logo, la paleta ni el alcance sin consultar. Completar únicamente diseño UI/UX y prototipo simulado. Al finalizar, presentar evidencias y esperar nuevas instrucciones.

@@ -1,0 +1,152 @@
+# SENTINEL PRO — Reglas Semgrep propias (Fases 2 y 3, Blue Team / Backdoor Hunter)
+# Conjunto MINIMO local. No usa `semgrep login` ni reglas Pro de pago.
+# Se ejecuta con: semgrep --config tools/rules/sentinel-semgrep.yaml <objetivo>
+# Version fijada de Semgrep CE: 1.188.0 (LGPL-2.1).
+#
+# Cada regla lleva su BD en metadata.bd_matriz (el parser lo prefiere;
+# sin metadato, la heurística por nombre de regla). Mapeo a hallazgos:
+#   BD-02 obfuscation, BD-03 child_process, BD-04 eval/Function/setTimeout,
+#   BD-07 exfiltración, BD-08 URL codificada, BD-10 redirección,
+#   BD-14 service worker, BD-16 secreto AWS.
+rules:
+  - id: sentinel-js-eval
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Uso de eval() en JavaScript/TypeScript (CODIGO_SOSPECHOSO)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_JS_EVAL
+      bd_matriz: BD-04
+    pattern: eval(...)
+  - id: sentinel-js-function-constructor
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Constructor Function() con cadena dinamica (CODIGO_SOSPECHOSO)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_JS_EVAL
+      bd_matriz: BD-04
+    pattern: new Function(...)
+  - id: sentinel-aws-key
+    languages: [generic]
+    severity: ERROR
+    message: "Patron de clave de acceso AWS en texto plano (SECRETO_EXPUESTO)"
+    metadata:
+      bd_tipo: SECRETO_EXPUESTO
+      bd_id: SECRETO_AWS_KEY
+      bd_matriz: BD-16
+    pattern-regex: AKIA[0-9A-Z]{16}
+  - id: sentinel-js-child-process
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Ejecucion de comandos con child_process (CODIGO_SOSPECHOSO, BD-03)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_CHILD_PROCESS
+      bd_matriz: BD-03
+    pattern-either:
+      - patterns:
+          - pattern: $CP.$M(...)
+          - metavariable-regex:
+              metavariable: $CP
+              regex: '^(child_process|cp)$'
+          - metavariable-regex:
+              metavariable: $M
+              regex: '^(exec|execSync|spawn|execFile)$'
+      - pattern: execSync(...)
+  - id: sentinel-js-exfil-fetch
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Exfiltracion: fetch con localStorage/cookies/token en el cuerpo (CODIGO_SOSPECHOSO, BD-07)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_EXFIL_FETCH
+      bd_matriz: BD-07
+    patterns:
+      - pattern: fetch($URL, $OPTS)
+      - metavariable-regex:
+          metavariable: $OPTS
+          # Semgrep 1.188.0 ancla la regex al inicio del contenido de la
+          # metavariable (semántica re.match, no re.search) y . no cruza
+          # saltos de línea: el prefijo (?s).* es obligatorio para buscar
+          # dentro de un objeto de opciones multilínea.
+          regex: '(?s).*(localStorage|document\.cookie|sessionStorage).*'
+  - id: sentinel-js-exfil-axios
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Exfiltracion: axios.post con localStorage/cookies/token (CODIGO_SOSPECHOSO, BD-07)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_EXFIL_AXIOS
+      bd_matriz: BD-07
+    patterns:
+      - pattern: axios.post($URL, $DATA, ...)
+      - metavariable-regex:
+          metavariable: $DATA
+          # Ver nota en sentinel-js-exfil-fetch: el prefijo (?s).* es obligatorio.
+          regex: '(?s).*(localStorage|document\.cookie|sessionStorage).*'
+  - id: sentinel-js-obfuscation
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Ofuscacion: eval() sobre base64/atob (CODIGO_SOSPECHOSO, BD-02)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_OBFUSCATION
+      bd_matriz: BD-02
+    pattern-either:
+      - pattern: eval(atob(...))
+      - pattern: eval(Buffer.from(..., 'base64'))
+      - pattern: Function(atob(...))
+  - id: sentinel-js-encoded-url
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "URL codificada en base64 (CODIGO_SOSPECHOSO, BD-08)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_ENCODED_URL
+      bd_matriz: BD-08
+    pattern-either:
+      - pattern: fetch(atob(...))
+      - pattern: new URL(atob(...))
+      - pattern: fetch(Buffer.from(..., 'base64').toString())
+  - id: sentinel-js-redirect
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Redireccion a URL externa (CODIGO_SOSPECHOSO, BD-10)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_REDIRECT
+      bd_matriz: BD-10
+    pattern-either:
+      - pattern: window.location = $URL
+      - pattern: window.location.href = $URL
+      - pattern: window.location.replace($URL)
+      - pattern: location.assign($URL)
+  - id: sentinel-sw-fetch
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Service Worker que intercepta fetch (CODIGO_SOSPECHOSO, BD-14)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_SW_FETCH
+      bd_matriz: BD-14
+    paths:
+      include:
+        - "**/sw.js"
+        - "**/service-worker.js"
+    pattern: $SELF.addEventListener('fetch', ...)
+  - id: sentinel-js-settimeout-string
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "setTimeout/setInterval con cadena (CODIGO_SOSPECHOSO, BD-04)"
+    metadata:
+      bd_tipo: CODIGO_SOSPECHOSO
+      bd_id: CODIGO_SOSPECHOSO_SETTIMEOUT_STRING
+      bd_matriz: BD-04
+    patterns:
+      - pattern-either:
+          - pattern: setTimeout($S, ...)
+          - pattern: setInterval($S, ...)
+      - metavariable-regex:
+          metavariable: $S
+          regex: "^[\"']"

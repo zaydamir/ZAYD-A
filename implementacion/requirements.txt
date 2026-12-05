@@ -1,0 +1,4 @@
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+# Motores Fase 2 (Blue Team) — solo en .venv/; ver MANIFIESTO-HERRAMIENTAS.md
+semgrep==1.188.0

